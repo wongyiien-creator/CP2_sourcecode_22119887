@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-header">
+  <div class="title-block">
+    <h1>Stock Price Forecast</h1>
+    <p class="subtitle">View Forecasted Stock Price Trajectory</p>
+  </div>
+
+  <div class="controls-bar">
+    <div class="pill-control static-pill">
+      <strong>Region:</strong>&nbsp;<span id="regionLabel">{{ data.region }}</span>
+    </div>
+
+    <div class="pill-control static-pill">
+      <strong>Updated:</strong>&nbsp;<span id="lastUpdated">{{ data.generated_at or "n/a" }}</span>
+    </div>
+
+    <div class="pill-control select-pill">
+      <select id="dateRangeSelect" aria-label="Date Range">
+        <option value="3M" {{ 'selected' if data.date_range == '3M' else '' }}>Last 3 Months</option>
+        <option value="6M" {{ 'selected' if data.date_range == '6M' else '' }}>Last 6 Months</option>
+        <option value="12M" {{ 'selected' if data.date_range == '12M' else '' }}>12-Month Horizon</option>
+      </select>
+    </div>
+
+    <button id="predictBtn" class="btn-primary" type="button">Predict</button>
+  </div>
+</section>
+
+<!-- 4 Metric Summary Cards -->
+<section class="kpi-grid">
+  <!-- Primary Blue Hero Card -->
+  <article class="kpi-card kpi-card-primary">
+    <div class="kpi-top">
+      <span class="kpi-label">Predicted Target</span>
+      <span class="kpi-icon white-circle">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#1D4ED8">
+          <path d="M12 2C9.5 2 8 3.5 8 5.2C8 6.4 8.7 7.3 9.7 7.8C6.6 8.8 4.5 11.6 4.5 15C4.5 18.9 7.8 22 12 22C16.2 22 19.5 18.9 19.5 15C19.5 11.6 17.4 8.8 14.3 7.8C15.3 7.3 16 6.4 16 5.2C16 3.5 14.5 2 12 2ZM12.8 17.5V18.5H11.2V17.5C10.1 17.3 9.3 16.6 9.2 15.6H10.7C10.8 16.1 11.3 16.4 12 16.4C12.8 16.4 13.3 16 13.3 15.5C13.3 15 12.9 14.7 11.8 14.4C10.4 14 9.4 13.4 9.4 12.1C9.4 11.1 10.2 10.3 11.2 10.1V9.1H12.8V10.1C13.8 10.3 14.5 11 14.6 12H13.1C13 11.5 12.6 11.2 12 11.2C11.3 11.2 10.9 11.6 10.9 12.1C10.9 12.5 11.3 12.8 12.4 13.1C13.9 13.5 14.8 14.1 14.8 15.4C14.8 16.5 14 17.3 12.8 17.5Z"/>
+        </svg>
+      </span>
+    </div>
+    <div class="kpi-value">
+      $<span id="predictedTarget">{{ "%.2f"|format(data.predicted_target) }}</span>
+      <span class="kpi-unit">/share</span>
+    </div>
+    <div class="kpi-foot growth-value">{{ '+' if data.predicted_growth_pct >= 0 else '' }}{{ "%.2f"|format(data.predicted_growth_pct) }}% growth</div>
+  </article>
+
+  <!-- Current Price Card -->
+  <article class="kpi-card">
+    <div class="kpi-top">
+      <span class="kpi-label">Current Price</span>
+      <span class="kpi-icon dark-circle">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="#FFFFFF">
+          <path d="M12 12C14.76 12 17 9.76 17 7C17 4.24 14.76 2 12 2C9.24 2 7 4.24 7 7C7 9.76 9.24 12 12 12ZM12 14C8.67 14 2 15.67 2 19V21H22V19C22 15.67 15.33 14 12 14Z"/>
+        </svg>
+      </span>
+    </div>
+    <div class="kpi-value">
+      $<span id="currentPrice">{{ "%.2f"|format(data.current_price) }}</span>
+      <span class="kpi-unit">/share</span>
+    </div>
+    <div class="kpi-foot growth-value">{{ '+' if data.predicted_growth_pct >= 0 else '' }}{{ "%.2f"|format(data.predicted_growth_pct) }}% growth</div>
+  </article>
+
+  <!-- Market Mood Card -->
+  <article class="kpi-card">
+    <div class="kpi-top">
+      <span class="kpi-label">Market Mood</span>
+      <span class="kpi-icon blue-circle">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2">
+          <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/>
+        </svg>
+      </span>
+    </div>
+    <div class="kpi-value blue-text">
+      <span id="marketMood">{{ data.market_mood }}</span>
+    </div>
+    <div class="kpi-foot">&nbsp;</div>
+  </article>
+
+  <!-- Investor Action Card -->
+  <article class="kpi-card">
+    <div class="kpi-top">
+      <span class="kpi-label">Investor Action</span>
+      <span class="kpi-icon dark-circle">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="#FFFFFF">
+          <path d="M11 2v20c-5.07-.5-9-4.79-9-10s3.93-9.5 9-10zm2.03 0v8.99H22c-.47-4.74-4.24-8.52-8.97-8.99zm0 11.01V22c4.74-.47 8.5-4.25 8.97-8.99h-8.97z"/>
+        </svg>
+      </span>
+    </div>
+    <div class="kpi-value">
+      <span id="investorAction">{{ data.investor_action }}</span>
+    </div>
+    <div class="kpi-foot" id="sentimentLabel">{{ data.market_sentiment_label }}</div>
+  </article>
+</section>
+
+<!-- Bottom Split: Trajectory Line Chart + Explanation Panel -->
+<section class="content-grid forecast-grid">
+  <div class="panel chart-panel">
+    <div class="canvas-wrap">
+      <canvas id="forecastLineChart"></canvas>
+    </div>
+  </div>
+
+  <aside class="panel explanation-panel">
+    <h2 class="panel-title">Window Attribution</h2>
+    <p class="panel-note">Local LIME sensitivity for this forecast window, not a global
+    importance ranking or a claim about proven error drivers.</p>
+    <ul id="forecastExplanationList" class="explanation-list">
+      {% for item in data.forecast_explanations %}
+      <li class="explanation-pill">
+        <span class="bullet-dot"></span>
+        <span>{{ item }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </aside>
+</section>
+{% endblock %}

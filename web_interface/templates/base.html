@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FINFORECAST AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/styles.css') }}" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Top Pill Navigation Bar -->
+    <header class="navbar">
+      <a href="/" class="brand">
+        <span class="brand-logo" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+            <path d="M14 2L26 14L14 26L2 14L14 2Z" fill="url(#logoGrad)" />
+            <circle cx="14" cy="14" r="3.2" fill="#FFFFFF" />
+            <defs>
+              <linearGradient id="logoGrad" x1="2" y1="2" x2="26" y2="26" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#3B82F6" />
+                <stop offset="1" stop-color="#1D4ED8" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-name">FINFORECAST AI</span>
+      </a>
+
+      <nav class="nav-tabs" aria-label="Primary Navigation">
+        <a href="/" class="nav-tab {{ 'active' if active_tab == 'forecast' else '' }}">Forecast</a>
+        <a href="/feature-importance" class="nav-tab {{ 'active' if active_tab == 'importance' else '' }}">Feature Importance</a>
+      </nav>
+
+      <div class="nav-spacer"></div>
+    </header>
+
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script id="dashboard-data" type="application/json">
+    {{ data | tojson }}
+  </script>
+  <script src="{{ url_for('static', path='js/dashboard.js') }}"></script>
+</body>
+</html>

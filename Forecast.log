@@ -1,0 +1,19 @@
+[18:58:54] Pipeline run started at 2026-12-18 18:58:54.
+[18:59:15] --- Training the forecast model (seed 1, 20 epochs) ---
+[19:01:51] Model trained (seed 1) -> final training loss 0.647648
+[19:01:53] [Forecast] Daily calibration on 130 validation windows: mean predicted -0.2316% vs realised +0.1462% | reliability slope -0.811 -> gain 0.000 | train drift +0.0711%/day
+[19:01:53] [Forecast] Validation directional accuracy: 45.38%
+[19:01:55] Month 01: monthly return +10.00% (daily +1.0101%), projected price $827.53
+[19:01:58] Month 02: monthly return +6.42% (daily +0.2966%), projected price $880.64
+[19:02:01] Month 03: monthly return +6.33% (daily +0.2928%), projected price $936.40
+[19:02:04] Month 04: monthly return -0.37% (daily -0.0177%), projected price $932.91
+[19:02:06] Month 05: monthly return +0.08% (daily +0.0038%), projected price $933.65
+[19:02:09] Month 06: monthly return -1.55% (daily -0.0743%), projected price $919.19
+[19:02:12] Month 07: monthly return +0.27% (daily +0.0130%), projected price $921.70
+[19:02:15] Month 08: monthly return -0.45% (daily -0.0213%), projected price $917.58
+[19:02:17] Month 09: monthly return -0.15% (daily -0.0072%), projected price $916.19
+[19:02:20] Month 10: monthly return -0.82% (daily -0.0393%), projected price $908.67
+[19:02:24] Month 11: monthly return -0.74% (daily -0.0356%), projected price $901.90
+[19:02:26] Month 12: monthly return -0.95% (daily -0.0455%), projected price $893.33
+[19:02:26] [Forecast] 12-month target $893.33 (+18.75% vs last close $752.30).
+[19:02:26] [SUCCESS] Pipeline run completed successfully at 2026-12-18 19:02:26 (12 forecast months).

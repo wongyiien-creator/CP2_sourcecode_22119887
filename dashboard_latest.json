@@ -1,0 +1,67 @@
+{
+  "ticker": "SPY",
+  "region": "United States",
+  "date_range": "12M",
+  "predicted_target": 893.33,
+  "predicted_growth_pct": 18.7,
+  "current_price": 752.3,
+  "last_month_change_pct": -1.0,
+  "model_confidence": 45,
+  "market_sentiment_score": 0.5,
+  "market_sentiment_label": "Bullish",
+  "labels": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M7",
+    "M8",
+    "M9",
+    "M10",
+    "M11",
+    "M12"
+  ],
+  "trajectory": [
+    827.53,
+    880.64,
+    936.4,
+    932.91,
+    933.65,
+    919.19,
+    921.7,
+    917.58,
+    916.19,
+    908.67,
+    901.9,
+    893.33
+  ],
+  "forecast_explanations": [
+    "LIME terms below are local linear sensitivity for each forecast window, not a ranking of proven out-of-sample error drivers.",
+    "Month 1 projected return: +10.00% ($827.53).",
+    "Month 5 projected return: +0.08% ($933.65).",
+    "Month 9 projected return: -0.15% ($916.19)."
+  ],
+  "feature_labels": [
+    "SPY closing price",
+    "recent price strength (0-100)",
+    "YoY CPI inflation (%)",
+    "20-day trading activity ratio",
+    "3-month government borrowing rate (%)"
+  ],
+  "feature_weights": [
+    0.112,
+    -0.1008,
+    -0.0979,
+    -0.0952,
+    -0.0883
+  ],
+  "feature_explanations": [
+    "The SPY closing price channel pushes the month-12 forecast up by 0.112. It reflects the final price of SPY at the end of the trading session, adjusted for splits and dividends.",
+    "The recent price strength (0-100) channel pushes the month-12 forecast down by 0.101. It reflects the 0\u2013100 measure of recent gains vs. losses over 14 days; above 70 means rapid recent gains, below 30 means heavy recent drops.",
+    "The YoY CPI inflation (%) channel pushes the month-12 forecast down by 0.098. It reflects the yearly percentage change in everyday consumer prices.",
+    "The 20-day trading activity ratio channel pushes the month-12 forecast down by 0.095. It reflects the share volume compared with its 20-day average; above 1 means busier trading than usual, below 1 means quieter trading.",
+    "The 3-month government borrowing rate (%) channel pushes the month-12 forecast down by 0.088. It reflects the typical interest rate on 3-month government bills, closely tracking very short-term borrowing and policy rates."
+  ]
+}

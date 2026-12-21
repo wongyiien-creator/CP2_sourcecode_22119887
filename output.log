@@ -1,0 +1,698 @@
+[nltk_data] Downloading package punkt to
+[nltk_data]     C:\Users\WCW\AppData\Roaming\nltk_data...
+[nltk_data]   Package punkt is already up-to-date!
+[nltk_data] Downloading package punkt_tab to
+[nltk_data]     C:\Users\WCW\AppData\Roaming\nltk_data...
+[nltk_data]   Package punkt_tab is already up-to-date!
+[nltk_data] Downloading package stopwords to
+[nltk_data]     C:\Users\WCW\AppData\Roaming\nltk_data...
+[nltk_data]   Package stopwords is already up-to-date!
+[nltk_data] Downloading package wordnet to
+[nltk_data]     C:\Users\WCW\AppData\Roaming\nltk_data...
+[nltk_data]   Package wordnet is already up-to-date!
+[nltk_data] Downloading package averaged_perceptron_tagger to
+[nltk_data]     C:\Users\WCW\AppData\Roaming\nltk_data...
+[nltk_data]   Package averaged_perceptron_tagger is already up-to-
+[nltk_data]       date!
+[nltk_data] Downloading package averaged_perceptron_tagger_eng to
+[nltk_data]     C:\Users\WCW\AppData\Roaming\nltk_data...
+[nltk_data]   Package averaged_perceptron_tagger_eng is already up-to-
+[nltk_data]       date!
+Running Data Retrieval and Preprocessing for textual features
+[Firebase] Connected successfully to Firestore database.
+           date  ... source_weight
+5520 2026-03-31  ...           1.0
+5521 2026-03-31  ...           1.0
+5522 2026-03-30  ...           1.0
+5523 2026-03-30  ...           1.0
+5524 2026-03-30  ...           1.0
+5525 2026-03-30  ...           1.0
+5526 2026-03-29  ...           1.0
+5527 2026-03-29  ...           1.0
+5528 2026-03-28  ...           1.0
+5529 2026-03-28  ...           1.0
+5530 2026-03-28  ...           1.0
+5531 2026-03-24  ...           1.5
+5532 2025-02-03  ...           1.5
+5533 2024-11-06  ...           1.5
+5534 2024-09-18  ...           1.5
+5535 2024-01-25  ...           1.5
+5536 2023-10-19  ...           1.0
+5537 2023-07-26  ...           1.5
+5538 2023-03-10  ...           1.0
+5539 2022-11-10  ...           1.5
+5540 2022-09-13  ...           1.5
+5541 2022-06-13  ...           1.5
+5542 2022-01-05  ...           1.5
+
+[23 rows x 4 columns]
+Loaded KFN from local cache.
+[NewsFilter] Loaded 4 approved articles from approved_news.json.
+Running LLM Extraction Layer
+[Firebase] Retrieved cached sentiment vectors for batch ID: run_batch_001
+[Firebase] Using cached sentiment feature vectors.
+
+--- Final Extracted Vectors (R_extract) ---
+Escore (Fear/Greed/Panic) : [0.2, 0.5, 0.3]
+Bscore (Buy/Sell/Hold)    : [0.6, 0.1, 0.3]
+Nmatrix (Market State 2x2): [[0.8, 0.2], [0.1, 0.9]]
+Running Data Preprocessing for numerical features
+Loaded from local cache, cleaned burn-in rows, and sanitized. Shape: (864, 43)
+2. Executing Dynamic Feature-Gating Fusion (Formulas 17-19)...
+[Sentiment] VADER daily panel aligned to 864 rows with 10 channels (10 sentiment changes).
+[Sentiment] Hybrid stream: LLM on first 7 days, VADER on the rest.
+[Sentiment] Source used: LLM 7d + VADER daily.
+Detected Dimensions -> Macro: 22, Market: 19, Sentiment: 10, Total: 51
+Alignment -> train windows=584 / train targets=584 | test windows=129 / test targets=129 (first test target row=734, first test window ends at row 734)
+Target scale: one-day percent return, not standardised | train std 0.8508% | test std 0.7925% | no-skill test RMSE 0.7989% (predict train mean) vs 0.7930% (predict zero)
+4. Initializing Testing...
+df len: 864 train_end: 604 val_end: 734 seq_len: 20
+x_macro_train: torch.Size([584, 20, 22]) y_train_tensor: torch.Size([584])
+x_macro_test : torch.Size([129, 20, 22]) test_df len  : 130
+
+--- Phase 1: 30 independent runs (+ semantic, seed 0 + i, fresh init + 20 epochs each, 4 worker processes) ---
+[nltk_data] Downloading package punkt to
+[nltk_data]     C:\Users\WCW\AppData\Roaming\nltk_data...
+[nltk_data]   Package punkt is already up-to-date!
+[nltk_data] Downloading package punkt_tab to
+[nltk_data]     C:\Users\WCW\AppData\Roaming\nltk_data...
+[nltk_data]   Package punkt_tab is already up-to-date!
+[nltk_data] Downloading package stopwords to
+[nltk_data]     C:\Users\WCW\AppData\Roaming\nltk_data...
+[nltk_data]   Package stopwords is already up-to-date!
+[nltk_data] Downloading package wordnet to
+[nltk_data]     C:\Users\WCW\AppData\Roaming\nltk_data...
+[nltk_data]   Package wordnet is already up-to-date!
+[nltk_data] Downloading package averaged_perceptron_tagger to
+[nltk_data]     C:\Users\WCW\AppData\Roaming\nltk_data...
+[nltk_data]   Package averaged_perceptron_tagger is already up-to-
+[nltk_data]       date!
+[nltk_data] Downloading package averaged_perceptron_tagger_eng to
+[nltk_data]     C:\Users\WCW\AppData\Roaming\nltk_data...
+[nltk_data]   Package averaged_perceptron_tagger_eng is already up-to-
+[nltk_data]       date!
+[nltk_data] Downloading package punkt to
+[nltk_data]     C:\Users\WCW\AppData\Roaming\nltk_data...
+[nltk_data]   Package punkt is already up-to-date!
+[nltk_data] Downloading package punkt_tab to
+[nltk_data]     C:\Users\WCW\AppData\Roaming\nltk_data...
+[nltk_data]   Package punkt_tab is already up-to-date!
+[nltk_data] Downloading package stopwords to
+[nltk_data]     C:\Users\WCW\AppData\Roaming\nltk_data...
+[nltk_data]   Package stopwords is already up-to-date!
+[nltk_data] Downloading package wordnet to
+[nltk_data]     C:\Users\WCW\AppData\Roaming\nltk_data...
+[nltk_data] Downloading package punkt to
+[nltk_data]     C:\Users\WCW\AppData\Roaming\nltk_data...
+[nltk_data]   Package wordnet is already up-to-date!
+[nltk_data] Downloading package averaged_perceptron_tagger to
+[nltk_data]     C:\Users\WCW\AppData\Roaming\nltk_data...
+[nltk_data]   Package averaged_perceptron_tagger is already up-to-
+[nltk_data]       date!
+[nltk_data] Downloading package averaged_perceptron_tagger_eng to
+[nltk_data]     C:\Users\WCW\AppData\Roaming\nltk_data...
+[nltk_data]   Package punkt is already up-to-date!
+[nltk_data] Downloading package punkt_tab to
+[nltk_data]     C:\Users\WCW\AppData\Roaming\nltk_data...
+[nltk_data]   Package averaged_perceptron_tagger_eng is already up-to-
+[nltk_data]       date!
+[nltk_data]   Package punkt_tab is already up-to-date!
+[nltk_data] Downloading package stopwords to
+[nltk_data]     C:\Users\WCW\AppData\Roaming\nltk_data...
+[nltk_data]   Package stopwords is already up-to-date!
+[nltk_data] Downloading package wordnet to
+[nltk_data]     C:\Users\WCW\AppData\Roaming\nltk_data...
+[nltk_data]   Package wordnet is already up-to-date!
+[nltk_data] Downloading package averaged_perceptron_tagger to
+[nltk_data]     C:\Users\WCW\AppData\Roaming\nltk_data...
+[nltk_data]   Package averaged_perceptron_tagger is already up-to-
+[nltk_data]       date!
+[nltk_data] Downloading package averaged_perceptron_tagger_eng to
+[nltk_data]     C:\Users\WCW\AppData\Roaming\nltk_data...
+[nltk_data]   Package averaged_perceptron_tagger_eng is already up-to-
+[nltk_data]       date!
+[nltk_data] Downloading package punkt to
+[nltk_data]     C:\Users\WCW\AppData\Roaming\nltk_data...
+[nltk_data]   Package punkt is already up-to-date!
+[nltk_data] Downloading package punkt_tab to
+[nltk_data]     C:\Users\WCW\AppData\Roaming\nltk_data...
+[nltk_data]   Package punkt_tab is already up-to-date!
+[nltk_data] Downloading package stopwords to
+[nltk_data]     C:\Users\WCW\AppData\Roaming\nltk_data...
+[nltk_data]   Package stopwords is already up-to-date!
+[nltk_data] Downloading package wordnet to
+[nltk_data]     C:\Users\WCW\AppData\Roaming\nltk_data...
+[nltk_data]   Package wordnet is already up-to-date!
+[nltk_data] Downloading package averaged_perceptron_tagger to
+[nltk_data]     C:\Users\WCW\AppData\Roaming\nltk_data...
+[nltk_data]   Package averaged_perceptron_tagger is already up-to-
+[nltk_data]       date!
+[nltk_data] Downloading package averaged_perceptron_tagger_eng to
+[nltk_data]     C:\Users\WCW\AppData\Roaming\nltk_data...
+[nltk_data]   Package averaged_perceptron_tagger_eng is already up-to-
+[nltk_data]       date!
+--- Run  1 [with_semantic] seed= 1 | MSE=0.795290 | RMSE=0.8918% | MAE=0.7387% | SMAPE=152.8986% | Acc=45.74%
+--- Run  2 [with_semantic] seed= 2 | MSE=0.794586 | RMSE=0.8914% | MAE=0.6686% | SMAPE=150.7523% | Acc=57.36%
+--- Run  3 [with_semantic] seed= 3 | MSE=0.788442 | RMSE=0.8879% | MAE=0.7015% | SMAPE=154.5899% | Acc=41.86%
+--- Run  4 [with_semantic] seed= 4 | MSE=0.691468 | RMSE=0.8315% | MAE=0.6502% | SMAPE=166.5832% | Acc=47.29%
+--- Run  5 [with_semantic] seed= 5 | MSE=0.777167 | RMSE=0.8816% | MAE=0.7258% | SMAPE=159.4657% | Acc=42.64%
+--- Run  6 [with_semantic] seed= 6 | MSE=0.730382 | RMSE=0.8546% | MAE=0.6742% | SMAPE=159.3074% | Acc=45.74%
+--- Run  7 [with_semantic] seed= 7 | MSE=0.740664 | RMSE=0.8606% | MAE=0.6634% | SMAPE=157.5612% | Acc=45.74%
+--- Run  8 [with_semantic] seed= 8 | MSE=0.764035 | RMSE=0.8741% | MAE=0.7058% | SMAPE=167.0127% | Acc=39.53%
+--- Run  9 [with_semantic] seed= 9 | MSE=0.768235 | RMSE=0.8765% | MAE=0.6643% | SMAPE=154.2525% | Acc=48.84%
+--- Run 10 [with_semantic] seed=10 | MSE=0.729741 | RMSE=0.8542% | MAE=0.6634% | SMAPE=158.2190% | Acc=47.29%
+--- Run 11 [with_semantic] seed=11 | MSE=0.801616 | RMSE=0.8953% | MAE=0.6840% | SMAPE=154.8988% | Acc=44.96%
+--- Run 12 [with_semantic] seed=12 | MSE=0.828150 | RMSE=0.9100% | MAE=0.7360% | SMAPE=160.0524% | Acc=44.19%
+--- Run 13 [with_semantic] seed=13 | MSE=0.810141 | RMSE=0.9001% | MAE=0.7328% | SMAPE=160.6132% | Acc=38.76%
+--- Run 14 [with_semantic] seed=14 | MSE=0.717362 | RMSE=0.8470% | MAE=0.6630% | SMAPE=160.3870% | Acc=41.09%
+--- Run 15 [with_semantic] seed=15 | MSE=0.670578 | RMSE=0.8189% | MAE=0.6382% | SMAPE=165.6774% | Acc=43.41%
+--- Run 16 [with_semantic] seed=16 | MSE=0.753959 | RMSE=0.8683% | MAE=0.6907% | SMAPE=157.6303% | Acc=41.86%
+--- Run 17 [with_semantic] seed=17 | MSE=0.728461 | RMSE=0.8535% | MAE=0.6804% | SMAPE=161.2799% | Acc=44.19%
+--- Run 18 [with_semantic] seed=18 | MSE=0.844735 | RMSE=0.9191% | MAE=0.7406% | SMAPE=154.9757% | Acc=47.29%
+--- Run 19 [with_semantic] seed=19 | MSE=0.743913 | RMSE=0.8625% | MAE=0.6863% | SMAPE=157.5661% | Acc=44.96%
+--- Run 20 [with_semantic] seed=20 | MSE=0.895972 | RMSE=0.9466% | MAE=0.7958% | SMAPE=148.6025% | Acc=47.29%
+--- Run 21 [with_semantic] seed=21 | MSE=0.816823 | RMSE=0.9038% | MAE=0.7250% | SMAPE=158.7485% | Acc=41.86%
+--- Run 22 [with_semantic] seed=22 | MSE=0.798511 | RMSE=0.8936% | MAE=0.7137% | SMAPE=152.0047% | Acc=41.86%
+--- Run 23 [with_semantic] seed=23 | MSE=0.793666 | RMSE=0.8909% | MAE=0.6981% | SMAPE=159.4689% | Acc=41.86%
+--- Run 24 [with_semantic] seed=24 | MSE=0.780157 | RMSE=0.8833% | MAE=0.6873% | SMAPE=157.0868% | Acc=43.41%
+--- Run 25 [with_semantic] seed=25 | MSE=0.769734 | RMSE=0.8773% | MAE=0.6798% | SMAPE=161.6732% | Acc=48.06%
+--- Run 26 [with_semantic] seed=26 | MSE=0.681368 | RMSE=0.8255% | MAE=0.6474% | SMAPE=167.9735% | Acc=41.86%
+--- Run 27 [with_semantic] seed=27 | MSE=0.766990 | RMSE=0.8758% | MAE=0.6832% | SMAPE=157.9778% | Acc=43.41%
+--- Run 28 [with_semantic] seed=28 | MSE=0.721087 | RMSE=0.8492% | MAE=0.6737% | SMAPE=164.1066% | Acc=40.31%
+--- Run 29 [with_semantic] seed=29 | MSE=0.765915 | RMSE=0.8752% | MAE=0.6982% | SMAPE=160.4991% | Acc=41.09%
+--- Run 30 [with_semantic] seed=30 | MSE=0.694420 | RMSE=0.8333% | MAE=0.6598% | SMAPE=165.2170% | Acc=42.64%
+
+--- Final Test Set Evaluation Results (30 independent runs) ---
+[with_semantic] MSE 0.765452 +/- 0.049562 | RMSE 0.8744 +/- 0.0283% | MAE 0.6923 +/- 0.0339% | SMAPE 158.9027 +/- 4.7634% | Acc 44.21 +/- 3.57% | skill vs mean predictor -9.5%
+
+--- Phase 2: single benchmark training pass (+ semantic, seed 31) ---
+Epoch 1/20 | Training Loss: 0.8010
+Epoch 2/20 | Training Loss: 0.7772
+Epoch 3/20 | Training Loss: 0.7602
+Epoch 4/20 | Training Loss: 0.7482
+Epoch 5/20 | Training Loss: 0.7367
+Epoch 6/20 | Training Loss: 0.7291
+Epoch 7/20 | Training Loss: 0.7236
+Epoch 8/20 | Training Loss: 0.7191
+Epoch 9/20 | Training Loss: 0.7144
+Epoch 10/20 | Training Loss: 0.7095
+Epoch 11/20 | Training Loss: 0.7068
+Epoch 12/20 | Training Loss: 0.7028
+Epoch 13/20 | Training Loss: 0.6984
+Epoch 14/20 | Training Loss: 0.6945
+Epoch 15/20 | Training Loss: 0.6904
+Epoch 16/20 | Training Loss: 0.6863
+Epoch 17/20 | Training Loss: 0.6802
+Epoch 18/20 | Training Loss: 0.6777
+Epoch 19/20 | Training Loss: 0.6721
+Epoch 20/20 | Training Loss: 0.6682
+--- Benchmark model test evaluation (single run) ---
+MSE      : 0.733196
+RMSE     : 0.8563%
+MAE      : 0.6404%
+SMAPE    : 153.3050%
+DirAcc   : 51.94%
+Benchmark skill vs predict-train-mean: -7.19% (positive means the model beats the mean predictor)
+
+--- Core ML Ablation: SSM with / without DynamicFeatureGating (seed 31, 20 epochs, same windows and split) ---
+Scored slice: 129 test windows, 51 features, identical tensors for all three arms
+Epoch 1/20 | Training Loss: 0.7894
+Epoch 2/20 | Training Loss: 0.7698
+Epoch 3/20 | Training Loss: 0.7556
+Epoch 4/20 | Training Loss: 0.7454
+Epoch 5/20 | Training Loss: 0.7380
+Epoch 6/20 | Training Loss: 0.7322
+Epoch 7/20 | Training Loss: 0.7273
+Epoch 8/20 | Training Loss: 0.7229
+Epoch 9/20 | Training Loss: 0.7185
+Epoch 10/20 | Training Loss: 0.7143
+Epoch 11/20 | Training Loss: 0.7103
+Epoch 12/20 | Training Loss: 0.7064
+Epoch 13/20 | Training Loss: 0.7025
+Epoch 14/20 | Training Loss: 0.6986
+Epoch 15/20 | Training Loss: 0.6948
+Epoch 16/20 | Training Loss: 0.6910
+Epoch 17/20 | Training Loss: 0.6872
+Epoch 18/20 | Training Loss: 0.6835
+Epoch 19/20 | Training Loss: 0.6799
+Epoch 20/20 | Training Loss: 0.6761
+SSM-only final training loss: 0.676131
+Epoch 1/20 | Training Loss: 0.8042
+Epoch 2/20 | Training Loss: 0.7773
+Epoch 3/20 | Training Loss: 0.7599
+Epoch 4/20 | Training Loss: 0.7462
+Epoch 5/20 | Training Loss: 0.7352
+Epoch 6/20 | Training Loss: 0.7271
+Epoch 7/20 | Training Loss: 0.7211
+Epoch 8/20 | Training Loss: 0.7164
+Epoch 9/20 | Training Loss: 0.7125
+Epoch 10/20 | Training Loss: 0.7089
+Epoch 11/20 | Training Loss: 0.7054
+Epoch 12/20 | Training Loss: 0.7015
+Epoch 13/20 | Training Loss: 0.6973
+Epoch 14/20 | Training Loss: 0.6929
+Epoch 15/20 | Training Loss: 0.6883
+Epoch 16/20 | Training Loss: 0.6836
+Epoch 17/20 | Training Loss: 0.6791
+Epoch 18/20 | Training Loss: 0.6748
+Epoch 19/20 | Training Loss: 0.6708
+Epoch 20/20 | Training Loss: 0.6668
+Fixed-gate final training loss: 0.666763
+
+--- Core SSM ablation: learned gate vs. fixed gate vs. no fusion path (identical seed, data and epochs) ---
+Metric        learned_gate    fixed_gate    no_fusion
+MSE                 0.7332        0.7096       0.6874
+RMSE                0.8563        0.8424       0.8291
+MAE                 0.6404        0.6460       0.6482
+SMAPE             153.3050      159.5543     164.1618
+DirAcc             51.9380       51.1628      48.0620
+
+--- Ablation diagnostics (test split) ---
+arm                     gate mean  gate sd  gate min gate max  |O| rms  raw rms  delta mean  delta max
+learned gate (DFG)         0.4932   0.0679    0.2492   0.7454    1.518    1.460      0.8362     2.4004
+fixed 0.5 gate             0.5000   0.0000    0.5000   0.5000    1.636    1.460      0.8286     2.4557
+no fusion path             1.0000   0.0000    1.0000   1.0000    1.460    1.460      0.8262     2.3979
+Train -> test MSE gap: learned gate 0.6682 -> 0.7332 | fixed gate 0.6668 -> 0.7096 | no fusion 0.6761 -> 0.6874
+Reading: the learned gate varies across channels, days and windows (sd 0.0679), so it is genuinely re-weighting the streams.
+
+Core ML ablation (seed 31, 20 epochs, 51 features) -> RMSE learned gate 0.8563 vs fixed gate 0.8424 (-0.0139) vs no fusion 0.8291 (-0.0272) | MSE learned gate 0.733196 vs fixed gate 0.709555 (-0.023641) vs no fusion 0.687401 (-0.045795) | DirAcc learned gate 51.94% vs no fusion 48.06% (+3.88 pts) | learned gate trails the fixed gate on RMSE
+[Debug] df rows: 604 | num features: 42 | seq_len: 20
+[Debug] Output tensor shape: torch.Size([584, 20, 42])
+[Debug] df rows: 130 | num features: 42 | seq_len: 20
+[Debug] Output tensor shape: torch.Size([110, 20, 42])
+
+--- Evaluating Baseline: LSTM ---
+
+--- Evaluating LSTM + DFG: DynamicFeatureGating + standalone backbone ---
+[Debug] gated windows: train (584, 20, 51) / test (129, 20, 51) (macro 22 | market 19 | sentiment 10)
+
+--- Long Short-Term Memory (LSTM) Evaluation ---
+Model       : LSTM
+MSE         : 0.707861
+RMSE        : 0.8413
+MAE         : 0.6574
+Symmetric MAPE (SMAPE)                  : 176.2989%
+Accuracy    : 45.4545
+
+--- Long Short-Term Memory (LSTM) + DynamicFeatureGating ---
+Model       : LSTM + DFG
+MSE         : 0.666535
+RMSE        : 0.8164
+MAE         : 0.6403
+Symmetric MAPE (SMAPE)                  : 166.3102%
+Accuracy    : 42.6357
+
+--- Evaluating Baseline: GRU ---
+
+--- Evaluating GRU + DFG: DynamicFeatureGating + standalone backbone ---
+[Debug] gated windows: train (584, 20, 51) / test (129, 20, 51) (macro 22 | market 19 | sentiment 10)
+
+--- Gated Recurrent Unit (GRU) Evaluation ---
+Model       : GRU
+MSE         : 0.709441
+RMSE        : 0.8423
+MAE         : 0.6659
+Symmetric MAPE (SMAPE)                  : 167.3619%
+Accuracy    : 49.0909
+
+--- Gated Recurrent Unit (GRU) + DynamicFeatureGating ---
+Model       : GRU + DFG
+MSE         : 0.676155
+RMSE        : 0.8223
+MAE         : 0.6451
+Symmetric MAPE (SMAPE)                  : 165.3831%
+Accuracy    : 42.6357
+
+--- Evaluating Baseline: Vanilla Transformer ---
+
+--- Evaluating Vanilla Transformer + DFG: DynamicFeatureGating + standalone backbone ---
+[Debug] gated windows: train (584, 20, 51) / test (129, 20, 51) (macro 22 | market 19 | sentiment 10)
+
+--- Vanilla Transformer Evaluation ---
+Model       : Vanilla Transformer
+MSE         : 0.724458
+RMSE        : 0.8512
+MAE         : 0.6757
+Symmetric MAPE (SMAPE): 156.4332%
+Accuracy    : 48.18%
+
+--- Vanilla Transformer Evaluation + DynamicFeatureGating ---
+Model       : Vanilla Transformer + DFG
+MSE         : 0.671546
+RMSE        : 0.8195
+MAE         : 0.6211
+Symmetric MAPE (SMAPE)                  : 152.9078%
+Accuracy    : 51.9380
+
+--- Evaluating Baseline: Standalone Mamba ---
+
+--- Standalone Mamba-based Model Evaluation ---
+Model       : Standalone Mamba
+MSE         : 8.228463
+RMSE        : 2.8685
+MAE         : 2.7461
+Symmetric MAPE (SMAPE): 165.8811%
+Accuracy    : 51.8182
+
+--- Evaluating Baseline: Random Forest ---
+
+--- Random Forest Model Evaluation ---
+Model       : Random Forest
+MSE         : 1.032607
+RMSE        : 1.0162
+MAE         : 0.8555
+Symmetric MAPE (SMAPE)                  : 145.9146%
+Accuracy    : 47.6923
+
+--- Stream-Level Gating Importance ---
+Macro Stream Avg Weight      : 0.4908
+Market Stream Avg Weight     : 0.5011
+Sentiment Stream Avg Weight  : 0.5092
+3. Executing Core Structured SSM Layer (Formulas 20-25)...
+    -> SSM State Trajectory Shape (y): torch.Size([844, 20, 51])
+    -> Predicted Next-Step Price (p_hat): torch.Size([844, 1])
+Running XAI LIME Post-Processing Audit Layer (Formula 26) & 12-Month Rolling Forecasting Loop...
+[Forecast] Price bridge fitted: k=6.053/unit return (R2=0.97); link=0.999x close (R2=0.998); link=0.999x close (R2=0.999); link=1.000x close (R2=0.999); beta=0.608x close (R2=0.37); a=1.112 b=-0.091 (R2=1.00); a=1.114 b=-0.086 (R2=1.00); a=0.520 b=-0.212 (R2=1.00); a=0.293 b=-0.500 (R2=1.00)
+[Forecast] Daily drift calibration on 130 validation windows: mean predicted +0.1104% vs realised +0.1462% -> removing -0.0358%/day.
+
+==============================
+ Forecasting Horizon: Month 1 / 12
+==============================
+[Forecast] [Cap] Month 1 return +13.92% limited to +10.00%.
+Predicted Monthly Return (Month 1): +10.00% (daily +0.6227%)
+Projected SPY Price (Month 1): $827.53
+--- LIME Window Attribution (local linear sensitivity, all 20 steps) ---
+Feature: YoY Core PCE inflation (%)             | Group: inflation              | Weight: -0.1534 | Impact: Bearish (-)
+    In plain terms: The YoY Core PCE inflation (%) channel pushes the month-1 forecast down by 0.153. It reflects the year-over-year percentage change in consumption expenditures. (model input: core_pce_yoy_pct)
+Feature: YoY CPI inflation (%)                  | Group: inflation              | Weight: -0.1423 | Impact: Bearish (-)
+    In plain terms: The YoY CPI inflation (%) channel pushes the month-1 forecast down by 0.142. It reflects the yearly percentage change in everyday consumer prices. (model input: cpi_yoy_pct)
+Feature: YoY Core CPI inflation (%)             | Group: inflation              | Weight: -0.1284 | Impact: Bearish (-)
+    In plain terms: The YoY Core CPI inflation (%) channel pushes the month-1 forecast down by 0.128. It reflects the year-over-year percentage change in inflation. (model input: core_cpi_yoy_pct)
+Feature: SPY trading volume (log scale)         | Group: liquidity              | Weight: +0.1131 | Impact: Bullish (+)
+    In plain terms: The SPY trading volume (log scale) channel pushes the month-1 forecast up by 0.113. It reflects the shares traded that day on a compressed scale, so a few extremely busy days do not drown out normal ones. (model input: spy_volume_log)
+Feature: Core CPI index                         | Group: inflation              | Weight: +0.1107 | Impact: Bullish (+)
+    In plain terms: The Core CPI index channel pushes the month-1 forecast up by 0.111. It reflects the everyday consumer price level, excluding food and energy. (model input: core_cpi)
+
+==============================
+ Forecasting Horizon: Month 2 / 12
+==============================
+[Forecast] [Cap] Month 2 return +14.52% limited to +10.00%.
+Predicted Monthly Return (Month 2): +10.00% (daily +0.6478%)
+Projected SPY Price (Month 2): $910.29
+--- LIME Window Attribution (local linear sensitivity, all 20 steps) ---
+Feature: YoY CPI inflation (%)                  | Group: inflation              | Weight: -0.1640 | Impact: Bearish (-)
+    In plain terms: The YoY CPI inflation (%) channel pushes the month-2 forecast down by 0.164. It reflects the yearly percentage change in everyday consumer prices. (model input: cpi_yoy_pct)
+Feature: 20-day trading activity ratio          | Group: liquidity              | Weight: -0.1444 | Impact: Bearish (-)
+    In plain terms: The 20-day trading activity ratio channel pushes the month-2 forecast down by 0.144. It reflects the share volume compared with its 20-day average; above 1 means busier trading than usual, below 1 means quieter trading. (model input: spy_vol_ratio_20d)
+Feature: initial jobless claims                 | Group: labor market           | Weight: -0.1377 | Impact: Bearish (-)
+    In plain terms: The initial jobless claims channel pushes the month-2 forecast down by 0.138. It reflects the monthly average of weekly initial unemployment claims; rises indicate weakening labor demand. (model input: initial_claims)
+Feature: civilian unemployment rate (%)         | Group: labor market           | Weight: +0.1271 | Impact: Bullish (+)
+    In plain terms: The civilian unemployment rate (%) channel pushes the month-2 forecast up by 0.127. It reflects the seasonally adjusted civilian unemployment rate; higher values signal looser labor conditions. (model input: unemployment_rate)
+Feature: YoY Core PCE inflation (%)             | Group: inflation              | Weight: -0.1255 | Impact: Bearish (-)
+    In plain terms: The YoY Core PCE inflation (%) channel pushes the month-2 forecast down by 0.126. It reflects the year-over-year percentage change in consumption expenditures. (model input: core_pce_yoy_pct)
+
+==============================
+ Forecasting Horizon: Month 3 / 12
+==============================
+[Forecast] [Cap] Month 3 return +13.86% limited to +10.00%.
+Predicted Monthly Return (Month 3): +10.00% (daily +0.6199%)
+Projected SPY Price (Month 3): $1001.31
+--- LIME Window Attribution (local linear sensitivity, all 20 steps) ---
+Feature: civilian unemployment rate (%)         | Group: labor market           | Weight: +0.1703 | Impact: Bullish (+)
+    In plain terms: The civilian unemployment rate (%) channel pushes the month-3 forecast up by 0.170. It reflects the seasonally adjusted civilian unemployment rate; higher values signal looser labor conditions. (model input: unemployment_rate)
+Feature: YoY CPI inflation (%)                  | Group: inflation              | Weight: -0.1465 | Impact: Bearish (-)
+    In plain terms: The YoY CPI inflation (%) channel pushes the month-3 forecast down by 0.147. It reflects the yearly percentage change in everyday consumer prices. (model input: cpi_yoy_pct)
+Feature: initial jobless claims                 | Group: labor market           | Weight: -0.1406 | Impact: Bearish (-)
+    In plain terms: The initial jobless claims channel pushes the month-3 forecast down by 0.141. It reflects the monthly average of weekly initial unemployment claims; rises indicate weakening labor demand. (model input: initial_claims)
+Feature: YoY Core PCE inflation (%)             | Group: inflation              | Weight: -0.1395 | Impact: Bearish (-)
+    In plain terms: The YoY Core PCE inflation (%) channel pushes the month-3 forecast down by 0.140. It reflects the year-over-year percentage change in consumption expenditures. (model input: core_pce_yoy_pct)
+Feature: 30-year government borrowing rate (%)  | Group: interest rates         | Weight: +0.1320 | Impact: Bullish (+)
+    In plain terms: The 30-year government borrowing rate (%) channel pushes the month-3 forecast up by 0.132. It reflects the typical interest rate on 30-year government bonds, reflecting long-term borrowing expectations. (model input: gs30)
+
+==============================
+ Forecasting Horizon: Month 4 / 12
+==============================
+[Forecast] [Cap] Month 4 return +15.45% limited to +10.00%.
+Predicted Monthly Return (Month 4): +10.00% (daily +0.6864%)
+Projected SPY Price (Month 4): $1101.45
+--- LIME Window Attribution (local linear sensitivity, all 20 steps) ---
+Feature: YoY Core PCE inflation (%)             | Group: inflation              | Weight: -0.1747 | Impact: Bearish (-)
+    In plain terms: The YoY Core PCE inflation (%) channel pushes the month-4 forecast down by 0.175. It reflects the year-over-year percentage change in consumption expenditures. (model input: core_pce_yoy_pct)
+Feature: 30-year government borrowing rate (%)  | Group: interest rates         | Weight: +0.1557 | Impact: Bullish (+)
+    In plain terms: The 30-year government borrowing rate (%) channel pushes the month-4 forecast up by 0.156. It reflects the typical interest rate on 30-year government bonds, reflecting long-term borrowing expectations. (model input: gs30)
+Feature: YoY CPI inflation (%)                  | Group: inflation              | Weight: -0.1458 | Impact: Bearish (-)
+    In plain terms: The YoY CPI inflation (%) channel pushes the month-4 forecast down by 0.146. It reflects the yearly percentage change in everyday consumer prices. (model input: cpi_yoy_pct)
+Feature: initial jobless claims                 | Group: labor market           | Weight: -0.1382 | Impact: Bearish (-)
+    In plain terms: The initial jobless claims channel pushes the month-4 forecast down by 0.138. It reflects the monthly average of weekly initial unemployment claims; rises indicate weakening labor demand. (model input: initial_claims)
+Feature: 5-year government borrowing rate (%)   | Group: interest rates         | Weight: +0.1326 | Impact: Bullish (+)
+    In plain terms: The 5-year government borrowing rate (%) channel pushes the month-4 forecast up by 0.133. It reflects the 5-year government bond interest rate, showing interest rate expectations over the next few years. (model input: gs5)
+
+==============================
+ Forecasting Horizon: Month 5 / 12
+==============================
+[Forecast] [Cap] Month 5 return +12.53% limited to +10.00%.
+Predicted Monthly Return (Month 5): +10.00% (daily +0.5639%)
+Projected SPY Price (Month 5): $1211.59
+--- LIME Window Attribution (local linear sensitivity, all 20 steps) ---
+Feature: YoY Core PCE inflation (%)             | Group: inflation              | Weight: -0.1885 | Impact: Bearish (-)
+    In plain terms: The YoY Core PCE inflation (%) channel pushes the month-5 forecast down by 0.189. It reflects the year-over-year percentage change in consumption expenditures. (model input: core_pce_yoy_pct)
+Feature: 30-year government borrowing rate (%)  | Group: interest rates         | Weight: +0.1791 | Impact: Bullish (+)
+    In plain terms: The 30-year government borrowing rate (%) channel pushes the month-5 forecast up by 0.179. It reflects the typical interest rate on 30-year government bonds, reflecting long-term borrowing expectations. (model input: gs30)
+Feature: YoY CPI inflation (%)                  | Group: inflation              | Weight: -0.1419 | Impact: Bearish (-)
+    In plain terms: The YoY CPI inflation (%) channel pushes the month-5 forecast down by 0.142. It reflects the yearly percentage change in everyday consumer prices. (model input: cpi_yoy_pct)
+Feature: SPY intraday low                       | Group: price action           | Weight: +0.1330 | Impact: Bullish (+)
+    In plain terms: The SPY intraday low channel pushes the month-5 forecast up by 0.133. It reflects the lowest price SPY dropped to during the trading session, adjusted for splits and dividends. (model input: spy_low)
+Feature: initial jobless claims                 | Group: labor market           | Weight: -0.1221 | Impact: Bearish (-)
+    In plain terms: The initial jobless claims channel pushes the month-5 forecast down by 0.122. It reflects the monthly average of weekly initial unemployment claims; rises indicate weakening labor demand. (model input: initial_claims)
+
+==============================
+ Forecasting Horizon: Month 6 / 12
+==============================
+Predicted Monthly Return (Month 6): +9.98% (daily +0.4541%)
+Projected SPY Price (Month 6): $1332.54
+--- LIME Window Attribution (local linear sensitivity, all 20 steps) ---
+Feature: 30-year government borrowing rate (%)  | Group: interest rates         | Weight: +0.1933 | Impact: Bullish (+)
+    In plain terms: The 30-year government borrowing rate (%) channel pushes the month-6 forecast up by 0.193. It reflects the typical interest rate on 30-year government bonds, reflecting long-term borrowing expectations. (model input: gs30)
+Feature: YoY Core PCE inflation (%)             | Group: inflation              | Weight: -0.1866 | Impact: Bearish (-)
+    In plain terms: The YoY Core PCE inflation (%) channel pushes the month-6 forecast down by 0.187. It reflects the year-over-year percentage change in consumption expenditures. (model input: core_pce_yoy_pct)
+Feature: SPY intraday low                       | Group: price action           | Weight: +0.1648 | Impact: Bullish (+)
+    In plain terms: The SPY intraday low channel pushes the month-6 forecast up by 0.165. It reflects the lowest price SPY dropped to during the trading session, adjusted for splits and dividends. (model input: spy_low)
+Feature: 10Y–3M inversion indicator             | Group: yield curve            | Weight: -0.1338 | Impact: Bearish (-)
+    In plain terms: The 10Y–3M inversion indicator channel pushes the month-6 forecast down by 0.134. It reflects the flag for whether 10-year interest rates sit below 3-month rates (1 = yes, 0 = no). (model input: t10y3m_inverted)
+Feature: YoY CPI inflation (%)                  | Group: inflation              | Weight: -0.1248 | Impact: Bearish (-)
+    In plain terms: The YoY CPI inflation (%) channel pushes the month-6 forecast down by 0.125. It reflects the yearly percentage change in everyday consumer prices. (model input: cpi_yoy_pct)
+
+==============================
+ Forecasting Horizon: Month 7 / 12
+==============================
+Predicted Monthly Return (Month 7): +6.40% (daily +0.2960%)
+Projected SPY Price (Month 7): $1417.87
+--- LIME Window Attribution (local linear sensitivity, all 20 steps) ---
+Feature: SPY intraday low                       | Group: price action           | Weight: +0.2224 | Impact: Bullish (+)
+    In plain terms: The SPY intraday low channel pushes the month-7 forecast up by 0.222. It reflects the lowest price SPY dropped to during the trading session, adjusted for splits and dividends. (model input: spy_low)
+Feature: 30-year government borrowing rate (%)  | Group: interest rates         | Weight: +0.2123 | Impact: Bullish (+)
+    In plain terms: The 30-year government borrowing rate (%) channel pushes the month-7 forecast up by 0.212. It reflects the typical interest rate on 30-year government bonds, reflecting long-term borrowing expectations. (model input: gs30)
+Feature: YoY Core PCE inflation (%)             | Group: inflation              | Weight: -0.1835 | Impact: Bearish (-)
+    In plain terms: The YoY Core PCE inflation (%) channel pushes the month-7 forecast down by 0.183. It reflects the year-over-year percentage change in consumption expenditures. (model input: core_pce_yoy_pct)
+Feature: 2-year government borrowing rate (%)   | Group: interest rates         | Weight: -0.1207 | Impact: Bearish (-)
+    In plain terms: The 2-year government borrowing rate (%) channel pushes the month-7 forecast down by 0.121. It reflects the typical interest rate on 2-year government bonds, closely tied to near-term interest rate expectations. (model input: gs2)
+Feature: intraday trading range (%)             | Group: intraday volatility    | Weight: -0.1203 | Impact: Bearish (-)
+    In plain terms: The intraday trading range (%) channel pushes the month-7 forecast down by 0.120. It reflects the size of the price swing during the day compared with the previous close; larger values mean bigger daily swings. (model input: spy_range_pct)
+
+==============================
+ Forecasting Horizon: Month 8 / 12
+==============================
+Predicted Monthly Return (Month 8): +4.01% (daily +0.1872%)
+Projected SPY Price (Month 8): $1474.67
+--- LIME Window Attribution (local linear sensitivity, all 20 steps) ---
+Feature: 30-year government borrowing rate (%)  | Group: interest rates         | Weight: +0.2513 | Impact: Bullish (+)
+    In plain terms: The 30-year government borrowing rate (%) channel pushes the month-8 forecast up by 0.251. It reflects the typical interest rate on 30-year government bonds, reflecting long-term borrowing expectations. (model input: gs30)
+Feature: SPY intraday low                       | Group: price action           | Weight: +0.2490 | Impact: Bullish (+)
+    In plain terms: The SPY intraday low channel pushes the month-8 forecast up by 0.249. It reflects the lowest price SPY dropped to during the trading session, adjusted for splits and dividends. (model input: spy_low)
+Feature: YoY Core PCE inflation (%)             | Group: inflation              | Weight: -0.1747 | Impact: Bearish (-)
+    In plain terms: The YoY Core PCE inflation (%) channel pushes the month-8 forecast down by 0.175. It reflects the year-over-year percentage change in consumption expenditures. (model input: core_pce_yoy_pct)
+Feature: intraday trading range (%)             | Group: intraday volatility    | Weight: -0.1451 | Impact: Bearish (-)
+    In plain terms: The intraday trading range (%) channel pushes the month-8 forecast down by 0.145. It reflects the size of the price swing during the day compared with the previous close; larger values mean bigger daily swings. (model input: spy_range_pct)
+Feature: SPY trading volume (log scale)         | Group: liquidity              | Weight: +0.1304 | Impact: Bullish (+)
+    In plain terms: The SPY trading volume (log scale) channel pushes the month-8 forecast up by 0.130. It reflects the shares traded that day on a compressed scale, so a few extremely busy days do not drown out normal ones. (model input: spy_volume_log)
+
+==============================
+ Forecasting Horizon: Month 9 / 12
+==============================
+Predicted Monthly Return (Month 9): +3.00% (daily +0.1409%)
+Projected SPY Price (Month 9): $1518.93
+--- LIME Window Attribution (local linear sensitivity, all 20 steps) ---
+Feature: SPY intraday low                       | Group: price action           | Weight: +0.2826 | Impact: Bullish (+)
+    In plain terms: The SPY intraday low channel pushes the month-9 forecast up by 0.283. It reflects the lowest price SPY dropped to during the trading session, adjusted for splits and dividends. (model input: spy_low)
+Feature: 30-year government borrowing rate (%)  | Group: interest rates         | Weight: +0.2567 | Impact: Bullish (+)
+    In plain terms: The 30-year government borrowing rate (%) channel pushes the month-9 forecast up by 0.257. It reflects the typical interest rate on 30-year government bonds, reflecting long-term borrowing expectations. (model input: gs30)
+Feature: YoY Core PCE inflation (%)             | Group: inflation              | Weight: -0.1780 | Impact: Bearish (-)
+    In plain terms: The YoY Core PCE inflation (%) channel pushes the month-9 forecast down by 0.178. It reflects the year-over-year percentage change in consumption expenditures. (model input: core_pce_yoy_pct)
+Feature: 10Y–3M yield spread (pp)               | Group: yield curve            | Weight: +0.1545 | Impact: Bullish (+)
+    In plain terms: The 10Y–3M yield spread (pp) channel pushes the month-9 forecast up by 0.155. It reflects the gap between 10-year and 3-month interest rates; below 0 means longer-term rates are lower. (model input: t10y3m)
+Feature: intraday trading range (%)             | Group: intraday volatility    | Weight: -0.1377 | Impact: Bearish (-)
+    In plain terms: The intraday trading range (%) channel pushes the month-9 forecast down by 0.138. It reflects the size of the price swing during the day compared with the previous close; larger values mean bigger daily swings. (model input: spy_range_pct)
+
+==============================
+ Forecasting Horizon: Month 10 / 12
+==============================
+Predicted Monthly Return (Month 10): +2.53% (daily +0.1192%)
+Projected SPY Price (Month 10): $1557.41
+--- LIME Window Attribution (local linear sensitivity, all 20 steps) ---
+Feature: SPY intraday low                       | Group: price action           | Weight: +0.3053 | Impact: Bullish (+)
+    In plain terms: The SPY intraday low channel pushes the month-10 forecast up by 0.305. It reflects the lowest price SPY dropped to during the trading session, adjusted for splits and dividends. (model input: spy_low)
+Feature: 30-year government borrowing rate (%)  | Group: interest rates         | Weight: +0.2845 | Impact: Bullish (+)
+    In plain terms: The 30-year government borrowing rate (%) channel pushes the month-10 forecast up by 0.284. It reflects the typical interest rate on 30-year government bonds, reflecting long-term borrowing expectations. (model input: gs30)
+Feature: YoY Core PCE inflation (%)             | Group: inflation              | Weight: -0.1860 | Impact: Bearish (-)
+    In plain terms: The YoY Core PCE inflation (%) channel pushes the month-10 forecast down by 0.186. It reflects the year-over-year percentage change in consumption expenditures. (model input: core_pce_yoy_pct)
+Feature: 10Y–3M yield spread (pp)               | Group: yield curve            | Weight: +0.1447 | Impact: Bullish (+)
+    In plain terms: The 10Y–3M yield spread (pp) channel pushes the month-10 forecast up by 0.145. It reflects the gap between 10-year and 3-month interest rates; below 0 means longer-term rates are lower. (model input: t10y3m)
+Feature: intraday trading range (%)             | Group: intraday volatility    | Weight: -0.1349 | Impact: Bearish (-)
+    In plain terms: The intraday trading range (%) channel pushes the month-10 forecast down by 0.135. It reflects the size of the price swing during the day compared with the previous close; larger values mean bigger daily swings. (model input: spy_range_pct)
+
+==============================
+ Forecasting Horizon: Month 11 / 12
+==============================
+Predicted Monthly Return (Month 11): +2.41% (daily +0.1134%)
+Projected SPY Price (Month 11): $1594.92
+--- LIME Window Attribution (local linear sensitivity, all 20 steps) ---
+Feature: SPY intraday low                       | Group: price action           | Weight: +0.3071 | Impact: Bullish (+)
+    In plain terms: The SPY intraday low channel pushes the month-11 forecast up by 0.307. It reflects the lowest price SPY dropped to during the trading session, adjusted for splits and dividends. (model input: spy_low)
+Feature: 30-year government borrowing rate (%)  | Group: interest rates         | Weight: +0.2829 | Impact: Bullish (+)
+    In plain terms: The 30-year government borrowing rate (%) channel pushes the month-11 forecast up by 0.283. It reflects the typical interest rate on 30-year government bonds, reflecting long-term borrowing expectations. (model input: gs30)
+Feature: YoY Core PCE inflation (%)             | Group: inflation              | Weight: -0.1895 | Impact: Bearish (-)
+    In plain terms: The YoY Core PCE inflation (%) channel pushes the month-11 forecast down by 0.189. It reflects the year-over-year percentage change in consumption expenditures. (model input: core_pce_yoy_pct)
+Feature: 10Y–3M yield spread (pp)               | Group: yield curve            | Weight: +0.1599 | Impact: Bullish (+)
+    In plain terms: The 10Y–3M yield spread (pp) channel pushes the month-11 forecast up by 0.160. It reflects the gap between 10-year and 3-month interest rates; below 0 means longer-term rates are lower. (model input: t10y3m)
+Feature: 10-year government borrowing rate (%)  | Group: interest rates         | Weight: +0.1388 | Impact: Bullish (+)
+    In plain terms: The 10-year government borrowing rate (%) channel pushes the month-11 forecast up by 0.139. It reflects the typical interest rate on 10-year government bonds, reflecting long-term borrowing and growth/inflation expectations. (model input: gs10)
+
+==============================
+ Forecasting Horizon: Month 12 / 12
+==============================
+Predicted Monthly Return (Month 12): +2.49% (daily +0.1174%)
+Projected SPY Price (Month 12): $1634.70
+--- LIME Window Attribution (local linear sensitivity, all 20 steps) ---
+Feature: SPY intraday low                       | Group: price action           | Weight: +0.3018 | Impact: Bullish (+)
+    In plain terms: The SPY intraday low channel pushes the month-12 forecast up by 0.302. It reflects the lowest price SPY dropped to during the trading session, adjusted for splits and dividends. (model input: spy_low)
+Feature: 30-year government borrowing rate (%)  | Group: interest rates         | Weight: +0.2854 | Impact: Bullish (+)
+    In plain terms: The 30-year government borrowing rate (%) channel pushes the month-12 forecast up by 0.285. It reflects the typical interest rate on 30-year government bonds, reflecting long-term borrowing expectations. (model input: gs30)
+Feature: YoY Core PCE inflation (%)             | Group: inflation              | Weight: -0.1949 | Impact: Bearish (-)
+    In plain terms: The YoY Core PCE inflation (%) channel pushes the month-12 forecast down by 0.195. It reflects the year-over-year percentage change in consumption expenditures. (model input: core_pce_yoy_pct)
+Feature: 10Y–3M yield spread (pp)               | Group: yield curve            | Weight: +0.1736 | Impact: Bullish (+)
+    In plain terms: The 10Y–3M yield spread (pp) channel pushes the month-12 forecast up by 0.174. It reflects the gap between 10-year and 3-month interest rates; below 0 means longer-term rates are lower. (model input: t10y3m)
+Feature: 10-year government borrowing rate (%)  | Group: interest rates         | Weight: +0.1390 | Impact: Bullish (+)
+    In plain terms: The 10-year government borrowing rate (%) channel pushes the month-12 forecast up by 0.139. It reflects the typical interest rate on 10-year government bonds, reflecting long-term borrowing and growth/inflation expectations. (model input: gs10)
+
+==================================================
+ Post-Loop Feature Ablation Audit (all 12 months forecast)
+==================================================
+
+==================================================
+ Top Features by Direct Global R^2 vs Target
+==================================================
+1. Feature: spy_dist_sma50                 | Global R^2: 0.007351
+2. Feature: spy_dist_sma200                | Global R^2: 0.005677
+3. Feature: vix_close                      | Global R^2: 0.003545
+4. Feature: gs2                            | Global R^2: 0.003373
+5. Feature: spy_close                      | Global R^2: 0.003198
+6. Feature: spy_low                        | Global R^2: 0.003128
+7. Feature: spy_open                       | Global R^2: 0.003119
+8. Feature: spy_high                       | Global R^2: 0.003036
+9. Feature: spy_return_5d                  | Global R^2: 0.002303
+10. Feature: gs5                            | Global R^2: 0.002293
+
+==================================================
+ XAI Validation: Global R^2 vs. Local LIME Weights
+==================================================
+LIME terms are local sensitivity for ONE forecast window; R^2 is a global
+linear association. Disagreement between the two is expected, not an error.
+Feature Name                   | Global R^2      | LIME Weight    
+--------------------------------------------------------------------
+spy_low                        | 0.003128        | 0.3018         
+gs30                           | 0.000075        | 0.2854         
+core_pce_yoy_pct               | 0.000298        | -0.1949        
+t10y3m                         | 0.000229        | 0.1736         
+gs10                           | 0.000250        | 0.1390         
+
+==================================================
+ Feature Ablation Audit (XAI faithfulness test)
+==================================================
+Ranking source : LIME mean |weight| over 20 sampled test windows
+LIME top-5     : ['spy_close', 'spy_low', 'gs30', 'vix_pct_chg', 'spy_dist_sma50']
+LIME bottom-5  : ['claims_yoy_pct', 'std_compound', 'spy_rsi_14', 'pct_negative', 'sent_ema10']
+Ablation       : permutation across the 129 test windows (distribution kept, signal to target destroyed)
+Knocked out 5/5 named features (missing from model inputs: [])
+
+--- Ablation Results (RMSE) ---
+Baseline                   : 0.8563
+LIME top-5 permuted        : 0.8482  (-0.94%)
+Random-5 permuted mean     : 0.8535  (-0.33% +/- 1.55%)
+Random-5 permuted range    : 0.8190 .. 0.8794
+LIME bottom-5 permuted     : 0.8583  (+0.24%)
+LIME top-5 latest row only : 0.8433  (-1.52%)  <- scope check, not the LIME scope
+
+--- Mean-Substitution Ablation (standardised 0.0 = training mean) ---
+LIME top-5                  : 0.8597  (+0.40%)
+Random-5 mean               : 0.8663  (+1.17% +/- 5.30%)
+
+--- Full Metric Table ---
+Metric   | Baseline   | LIME top   | Random (mean+/-sd)     | LIME bottom
+--------------------------------------------------------------------------
+RMSE     | 0.8563     | 0.8482     | 0.8535 +/- 0.0133      | 0.8583     
+MAE      | 0.6404     | 0.6358     | n/a                    | 0.6413     
+MSE      | 0.733196   | 0.719500   | n/a                    | 0.736744   
+DIRACC   | 51.94      | 44.96      | 52.93 +/- 2.07         | 53.49      
+--------------------------------------------------------------------------
+RMSE / MAE / MSE: error under the knockout (lower is better). DIRACC: directional accuracy in % (higher is better).
+
+--- Faithfulness Verdict ---
+Influence of LIME top-5 (|delta|)     : 0.94% -> 40th percentile of random-5 |delta| (mean 1.26%)
+LIME top-5 delta sits at the 40th percentile of the random-5 distribution (z = -0.39).
+Knocking out LIME's top features neither raises test error nor moves it more than random-5 knockouts, so the ranking is not identifying the inputs that drive this model's error.
+
+--- XAI DEGRADATION TEST (ablation vs. random baseline) ---
+Baseline RMSE            : 0.8563
+LIME top-K RMSE          : 0.8482 (-0.94%)
+Random-K RMSE            : -0.33% (+/- 1.55%)
+LIME bottom-K / last-step: +0.24% / -1.52%
+Percentile vs. random    : 40th (z=-0.39) -> not-supported
+Directional accuracy     : baseline 51.94% -> LIME top-K 44.96% (-6.98 pts) | random 52.93% (+/- 2.07%)
+
+--- Semantic Feature Ablation: single paired run (same seed 31) ---
+Features -> with_semantic: 51 | no_semantic: 41 (sentiment channels removed, 10 dropped)
+Target horizon: spy_return_next1d (one trading day). News and tone may need days or weeks to reach returns, so a one-day target is a hard test for the semantic stream.
+Epoch 1/20 | Training Loss: 0.7450
+Epoch 2/20 | Training Loss: 0.7334
+Epoch 3/20 | Training Loss: 0.7258
+Epoch 4/20 | Training Loss: 0.7185
+Epoch 5/20 | Training Loss: 0.7125
+Epoch 6/20 | Training Loss: 0.7093
+Epoch 7/20 | Training Loss: 0.7054
+Epoch 8/20 | Training Loss: 0.7016
+Epoch 9/20 | Training Loss: 0.6981
+Epoch 10/20 | Training Loss: 0.6935
+Epoch 11/20 | Training Loss: 0.6911
+Epoch 12/20 | Training Loss: 0.6878
+Epoch 13/20 | Training Loss: 0.6832
+Epoch 14/20 | Training Loss: 0.6791
+Epoch 15/20 | Training Loss: 0.6746
+Epoch 16/20 | Training Loss: 0.6712
+Epoch 17/20 | Training Loss: 0.6662
+Epoch 18/20 | Training Loss: 0.6622
+Epoch 19/20 | Training Loss: 0.6574
+Epoch 20/20 | Training Loss: 0.6533
+
+--- Semantic vs. no-semantic (identical seed, data and epochs) ---
+Metric       with_semantic   no_semantic       delta
+MSE                 0.7332        0.8425     +0.1093
+RMSE                0.8563        0.9179     +0.0616
+MAE                 0.6404        0.7315     +0.0911
+SMAPE             153.3050      160.7604     +7.4553
+DirAcc             51.9380       44.1860     -7.7519
+
+Semantic ablation (seed 31, 20 epochs, 51 vs 41 features) -> MSE 0.733196 vs 0.842480 (+0.109284) | RMSE 0.8563% vs 0.9179% (+0.0616%) | DirAcc 51.94% vs 44.19% (+7.75 pts) | sentiment helps RMSE
+
+[SUCCESS] 12-Month Forecasting and XAI Pipeline completed successfully at 2026-12-16 23:17:03.
+[Dashboard] Saved snapshot to C:\Users\WCW\OneDrive\Documents\School\Y3_Sem2\CP2\CP2\dashboard_latest.json
+[Dashboard] Saved results cache to C:\Users\WCW\OneDrive\Documents\School\Y3_Sem2\CP2\CP2\pipeline_results.json

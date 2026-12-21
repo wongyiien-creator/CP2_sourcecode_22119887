@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-header">
+  <div class="title-block">
+    <h1>Feature Importance</h1>
+    <p class="subtitle">View Feature Importance Ranking</p>
+  </div>
+
+  <div class="controls-bar">
+    <div class="pill-control static-pill">
+      <strong>Stock Name:</strong>&nbsp;<span> SPY </span>
+      </div>
+    </div>
+
+    <div class="pill-control static-pill">
+      <strong>Updated:</strong>&nbsp;<span id="lastUpdated">{{ data.generated_at or "n/a" }}</span>
+    </div>
+
+    <div class="pill-control select-pill">
+      <select id="monthSelect" name="month">
+        {% for item in data.monthly_features %}
+        <option value="{{ item.month }}" {% if item.month == data.selected_month %}selected{% endif %}>
+            Month {{ item.month }}
+        </option>
+    {% endfor %}
+  </select>
+    </div>
+
+    <button id="predictBtn" class="btn-primary" type="button">Predict</button>
+  </div>
+</section>
+
+<!-- Bottom Split: LIME Ranked Bar Chart + 5 Explanation Pills -->
+<section class="content-grid importance-grid">
+  <div class="panel chart-panel">
+    <div class="canvas-wrap tall-canvas">
+      <canvas id="featureImportanceChart"></canvas>
+    </div>
+  </div>
+
+  <aside class="panel explanation-panel">
+    <h2 class="panel-title">Window Attribution (LIME)</h2>
+    <p class="panel-note">Local linear sensitivity for the month's forecast window,
+    ranked by mean absolute weight across all 20 timesteps.</p>
+    <ul id="importanceExplanationList" class="explanation-list">
+      {% for item in data.feature_explanations %}
+      <li class="explanation-pill">
+        <span class="bullet-dot"></span>
+        <span>{{ item }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </aside>
+</section>
+{% endblock %}
