@@ -54,7 +54,9 @@ Open DataRetrieval.py and change the CSV paths to your local path.
 python MainController.py
 
 To start the  web dashboard:
+
 uvicorn web_interface.app:app --host 127.0.0.1 --port 8000 
+
 Then open http://127.0.0.1:8000 in a browser.
 
 
