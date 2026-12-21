@@ -53,6 +53,11 @@ Open DataRetrieval.py and change the CSV paths to your local path.
 ### Run Project 
 python MainController.py
 
+### Run 12-Month Forecast (no tests)
+python Forecast.py
+
+This writes the forecast log to Forecast.log and the dashboard data to pipeline_results.json.
+
 **To start the  web dashboard:**
 
 uvicorn web_interface.app:app --host 127.0.0.1 --port 8000 

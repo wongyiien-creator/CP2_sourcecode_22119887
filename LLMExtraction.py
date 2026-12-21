@@ -52,13 +52,12 @@ class RetrievalResult(BaseModel):
     score: float
 
 class LLMSemanticExtractionLayer:
-    def __init__(self, threshold: float = 0.75, top_k: int = 5, encoder=None, index_type: str = "Flat", index_path: str = None):
-        self.api_key = os.environ.get("GOOGLE_API_KEY")
+    def __init__(self, threshold: float = 0.75, top_k: int = 5, encoder=None, index_type: str = "Flat", index_path: str = None, api_key: str = None):
+        api_key = api_key or os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY")
+        if not api_key:
+            raise ValueError("Missing GOOGLE_API_KEY")
+        self.api_key = api_key
         os.environ["GOOGLE_API_KEY"] = self.api_key
-        
-        if not self.api_key:
-            self.api_key = getpass.getpass("Enter your Google AI API key: ")
-            os.environ["GOOGLE_API_KEY"] = self.api_key
 
         self.llm = ChatGoogleGenerativeAI(
             model="gemini-3.6-flash", 
@@ -183,7 +182,6 @@ class LLMSemanticExtractionLayer:
     def _parse_json_response(self, content: Any) -> Any:
         """Helper to parse JSON from LLM markdown blocks, strings, or lists."""
         if isinstance(content, list):
-            # Extract text elements if content is returned as a list of blocks
             text_parts = []
             for item in content:
                 if isinstance(item, str):
