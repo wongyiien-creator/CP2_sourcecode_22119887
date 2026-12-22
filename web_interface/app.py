@@ -97,12 +97,12 @@ def _run_pipeline_and_cache() -> Dict[str, Any]:
     """Run the whole FINFORECAST pipeline once and rewrite the dashboard cache."""
     global _pipeline_output, _pipeline_mtime
 
-    from MainController import MainController  # heavy import, kept out of startup
+    from Forecast import Forecast  
 
     previous_cwd = os.getcwd()
     os.chdir(PROJECT_ROOT)
     try:
-        controller = MainController()
+        controller = Forecast()
         monthly_results = controller.run()
         result_vectors = controller.result_vectors
     finally:
