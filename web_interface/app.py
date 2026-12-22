@@ -97,13 +97,13 @@ def _run_pipeline_and_cache() -> Dict[str, Any]:
     """Run the whole FINFORECAST pipeline once and rewrite the dashboard cache."""
     global _pipeline_output, _pipeline_mtime
 
-    from Forecast import Forecast  
+    from Forecast import Forecast  # heavy import, kept out of startup
 
     previous_cwd = os.getcwd()
     os.chdir(PROJECT_ROOT)
     try:
         controller = Forecast()
-        monthly_results = controller.run()
+        monthly_results = controller.run(log_path="Forecast.log")
         result_vectors = controller.result_vectors
     finally:
         os.chdir(previous_cwd)
@@ -133,7 +133,7 @@ def _run_pipeline_and_cache() -> Dict[str, Any]:
 
 
 def load_pipeline_output() -> Dict[str, Any]:
-    """Newest pipeline results: MainController rewrites the cache on every run."""
+    """Newest pipeline results: the forecast pipeline rewrites the cache on every run."""
     global _pipeline_output, _pipeline_mtime
 
     if RESULTS_CACHE.exists():
@@ -280,7 +280,7 @@ def build_dashboard_payload(
     region: str = "United States",
     date_range: str = "3M",
 ) -> Dict[str, Any]:
-    """Map MainController.run() output onto the dashboard contract."""
+    """Map the Forecast pipeline output onto the dashboard contract."""
     pipeline_output = load_pipeline_output()
     monthly_results = pipeline_output["monthly_results"]
     escore = pipeline_output["sentiment"].get("escore", [])
