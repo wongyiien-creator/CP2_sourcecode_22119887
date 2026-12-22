@@ -1,29 +1,3 @@
-"""Production copy of MainController.
-
-This file keeps only what the live pipeline needs:
-
-  * data retrieval, filtering, preprocessing and sentiment alignment,
-  * ONE model trained once with a fixed seed,
-  * the 12-month rolling forecast loop (fixed, see below),
-  * the XAI (LIME) explanations and the dashboard JSON files.
-
-Everything that only measured the model was removed: the 30 seeded runs, the
-benchmark training pass, the DynamicFeatureGating ablation, the LSTM / GRU /
-Transformer / Mamba / Random Forest baselines, the semantic ablation, the
-feature-degradation audit and the no-skill baselines.
-
-Forecast loop fix
------------------
-The old loop took ONE one-day prediction, treated it as a monthly move, and
-reused the result as the new price. A small average bias in the model therefore
-compounded 12 times (the old run ended at +565.7% in 12 months). The loop now:
-
-  1. removes the model's mean daily error, measured on the VALIDATION split,
-  2. compounds the daily rate over 21 trading days to get one month,
-  3. caps a single month at +/-10% as a guard,
-  4. advances the price channels with that month's move before the next step.
-"""
-
 from datetime import datetime
 import os
 import json
@@ -45,7 +19,7 @@ from FirebaseManager import *
 from seed_sweep import build_layers, train_layers
 
 
-class MainControllerProd:
+class Forecast:
     def __init__(self):
         # Exposed for downstream consumers (e.g. the web dashboard).
         self.monthly_results = None
@@ -874,5 +848,5 @@ class MainControllerProd:
 
 
 if __name__ == "__main__":
-    controller = MainControllerProd()
+    controller = Forecast()
     controller.run(log_path="Forecast.log")
